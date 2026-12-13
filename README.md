@@ -32,3 +32,22 @@ Projects and hands-on labs will be added as I progress through my cybersecurity 
 ## Education
 
 - Bachelor's degree in Cybersecurity (In Progress)
+
+## Cybersecurity Projects
+
+### 01 — ARTEX: Software Supply Chain Security Assessment
+
+Conducted a preliminary, AI-assisted security assessment of an autonomous AI penetration-testing framework.
+
+**Skills demonstrated:**
+- Software supply chain security
+- Vulnerability assessment
+- GitHub security hardening
+- Static source code analysis
+- AI security and risk management
+
+**Tools:** GitHub, Dependabot, Secret Protection
+
+**Status:** Preliminary assessment completed without software execution.
+
+[View Full Security Assessment](./ARTEX-Risk-Assessment.md)
