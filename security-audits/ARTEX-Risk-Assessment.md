@@ -1,77 +1,81 @@
 # ARTEX — Software Supply Chain Security Assessment
 
 **Author:** Roman Dilone  
-**Date:** December 12, 2026  
-**Project Type:** Defensive Cybersecurity Research
+**Assessment date:** December 12, 2026  
+**Project type:** Defensive cybersecurity research  
+**Scope:** Preliminary, non-executing review of a public GitHub repository
 
-## Objective
+## 1. Objective
 
-The objective of this project is to evaluate the potential security risks associated with an autonomous AI penetration-testing framework through preliminary static analysis, vulnerability research, and repository security configuration.
+Evaluate the security risks of an unverified autonomous AI penetration-testing framework before installation. This project demonstrates repository security configuration, software supply chain risk assessment, and responsible handling of untrusted software.
 
-## Methodology
+## 2. Methodology
 
-- GitHub repository inspection
-- Dependency vulnerability assessment
-- Malware alert review
-- Secret scanning review
-- Security advisory analysis
-- Repository security hardening
+- Reviewed the repository and its security settings through GitHub.
+- Disabled GitHub Actions to prevent repository workflows from running.
+- Reviewed Dependabot vulnerability and malware alerts.
+- Reviewed secret scanning and push protection settings.
+- Used AI-assisted preliminary research to identify potential risks in the project's architecture and dependencies.
+- Canceled the local download and did not install or execute the software.
 
-## Security Controls
+## 3. Security Controls and Observations
 
-| Security Control | Status |
-|---|---|
+| Control | Observed status |
+| --- | --- |
 | GitHub Actions | Disabled |
+| Dependency graph | Enabled |
 | Dependabot alerts | Enabled |
-| Malware alerts | Enabled |
+| Open Dependabot vulnerability alerts | 0 at time of review |
+| Malware alerts | Enabled; 0 alerts reported by reviewer |
 | Secret protection | Enabled |
+| Secret scanning alerts | 0 reported by reviewer |
 | Push protection | Enabled |
 | Automated dependency updates | Disabled |
+| Code scanning with GitHub Actions | Unavailable while Actions are disabled |
+| Local download | Canceled |
 | Local software execution | Not performed |
 
-## Preliminary Findings
+## 4. Preliminary Risk Assessment
 
-The upstream project has published security advisories concerning:
+The following areas were identified for further review through AI-assisted research. These are potential risks, not independently reproduced vulnerabilities or proof of intentional malware.
 
-- Remote code execution through prompt injection
-- Sandbox containment weaknesses
-- Credential leakage
-- Server-side request forgery (SSRF)
-- DNS information leakage
+| Risk area | Potential impact | Recommended mitigation |
+| --- | --- | --- |
+| Third-party dependencies and installation scripts | Untrusted code execution or supply chain compromise | Avoid installation until provenance and dependencies are independently reviewed |
+| Container permissions and host access | Unauthorized access to host resources | Apply least privilege; do not run unverified containers |
+| Browser session handling | Exposure of authentication data and private information | Do not install unverified browser extensions or share session data |
+| AI agent command execution and isolation | Unintended actions or access outside intended boundaries | Avoid executing unverified agents; require independent containment review |
+| API credentials and configuration | Credential exposure or unauthorized account access | Do not provide real credentials or API keys |
 
-## Risk Assessment
+**Overall assessment:** High potential risk if executed without further validation. The likelihood of compromise was not quantified. Zero reported alerts does not establish that the software is safe.
 
-**Risk level: High if executed without further validation.**
+## 5. Recommendations
 
-Although the repository reported zero open Dependabot alerts during the review, this does not establish that the software is free of vulnerabilities or malicious code.
+- Keep automated workflows disabled for this research-only fork.
+- Retain dependency and secret protection features.
+- Review upstream security advisories and verify software provenance independently.
+- Avoid downloading, installing, or executing the framework on a personal device.
+- Keep personal credentials, browser sessions, and sensitive information separate from unverified software.
+- Document evidence and limitations before making any security assurance claims.
 
-The project's security policy also identifies limitations regarding support for forks and unstable development branches.
+## 6. Skills Demonstrated
 
-## Recommended Mitigation
-
-- Maintain least-privilege access.
-- Prevent unauthorized automated execution.
-- Protect credentials and sensitive information.
-- Review third-party dependencies.
-- Avoid executing unverified software.
-- Conduct further independent security assessments.
-
-## Skills Demonstrated
-
-- Security risk management
 - Software supply chain security
-- Vulnerability assessment
+- Vulnerability assessment and risk management
 - GitHub security administration
+- Least-privilege principles
 - AI security awareness
-- Technical documentation
+- Technical documentation and evidence-based reporting
 
-## Conclusion
+## 7. Conclusion and Limitations
 
-This project demonstrates the importance of evaluating software before installation. Automated security alerts are valuable but cannot replace comprehensive security assessments.
+This project demonstrates the importance of reviewing software before installation. Repository security controls and automated alerts are useful but cannot replace comprehensive independent code review and security testing.
 
-This assessment was limited to preliminary, AI-assisted static research. No penetration testing, dynamic analysis, or software execution was performed.
+This was a preliminary, AI-assisted, browser-based assessment. No full source code audit, penetration test, dynamic malware analysis, or software execution was performed. The software has not been cleared for installation, and the absence of alerts should not be interpreted as proof of safety.
 
-## References
+## 8. References
 
-- [Upstream Security Policy](https://github.com/BaaRai/ARTEX/blob/main/SECURITY.md)
-- [Published Security Advisories](https://github.com/BaaRai/ARTEX/security/advisories)
+- [Research fork](https://github.com/EgoTemetNosce/ARTEX)
+- [Upstream repository](https://github.com/BaaRai/ARTEX)
+- [Upstream security policy](https://github.com/BaaRai/ARTEX/blob/main/SECURITY.md)
+- [Upstream security advisories](https://github.com/BaaRai/ARTEX/security/advisories)
